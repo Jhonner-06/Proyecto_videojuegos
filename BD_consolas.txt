@@ -1,0 +1,154 @@
+create database reservas_consolas;
+
+use reservas_consolas;
+
+select * from documento;
+
+create table documento(
+    iddocumento int identity(1,1) primary key,
+    numero_doc varchar(20),
+    tipo_doc char(3)
+);
+
+select * from usuario;
+
+create table usuario(
+    idusuario int identity(1,1) primary key,
+    nombres varchar(45),
+    ape_usuario varchar(45),
+    zape_usuario varchar(45),
+    fecha_nacimiento date,
+    telefono bigint,
+    direccion varchar(45),
+    email varchar(45),
+    documento_iddocumento int,
+    
+    foreign key (documento_iddocumento) 
+    references documento(iddocumento)
+);
+
+select * from zona_juego;
+
+create table zona_juego(
+    idzona_juego int identity(1,1) primary key,
+    biblioteca varchar(45),
+    zona_verde varchar(45)
+);
+
+select * from prestamista;
+
+create table prestamista(
+    idprestamista int identity(1,1) primary key,
+    nombres varchar(45),
+    ape_pres varchar(45),
+    zape_pres varchar(45),
+    fecha_naci date,
+    telefono bigint,
+    direccion varchar(45),
+    email varchar(45)
+);
+
+select * from precio;
+
+create table precio(
+    idprecio int identity(1,1) primary key,
+    precio_3000 bigint,
+    precio_5000 bigint
+);
+
+select * from tiempo;
+
+create table tiempo(
+    idtiempo int identity(1,1) primary key,
+    media_hora varchar(45),
+    una_hora varchar(45),
+    precio_idprecio int,
+    
+    foreign key (precio_idprecio)
+    references precio(idprecio)
+);
+
+select * from metodo_pago;
+
+create table metodo_pago(
+    idmetodo_pago int identity(1,1) primary key,
+    efectivo varchar(45),
+    tarjeta varchar(45),
+    pse varchar(45),
+    llaves varchar(45),
+    transferencia varchar(45)
+);
+
+select * from tipo_consola;
+
+create table tipo_consola(
+    idtipo_consola int identity(1,1) primary key,
+    ps3 varchar(45),
+    oculus varchar(45)
+);
+
+select * from dispositivos;
+
+create table dispositivos(
+    iddispositivos int identity(1,1) primary key,
+    cable_poder varchar(45),
+    controles varchar(45),
+    juegos varchar(45)
+);
+
+select * from tipo_consola_has_dispositivos;
+
+create table tipo_consola_has_dispositivos(
+    tipo_consola_idtipo_consola int,
+    dispositivos_iddispositivos int,
+    
+    primary key (tipo_consola_idtipo_consola, dispositivos_iddispositivos),
+    
+    foreign key (tipo_consola_idtipo_consola)
+    references tipo_consola(idtipo_consola),
+    
+    foreign key (dispositivos_iddispositivos)
+    references dispositivos(iddispositivos)
+);
+
+select * from reserva;
+
+create table reserva(
+    idreserva int identity(1,1) primary key,
+    fecha date,
+    zona_juego_idzona_juego int,
+    prestamista_idprestamista int,
+    tiempo_idtiempo int,
+    tipo_consola_idtipo_consola int,
+    metodo_pago_idmetodo_pago int,
+
+    foreign key (zona_juego_idzona_juego)
+    references zona_juego(idzona_juego),
+
+    foreign key (prestamista_idprestamista)
+    references prestamista(idprestamista),
+
+    foreign key (tiempo_idtiempo)
+    references tiempo(idtiempo),
+
+    foreign key (tipo_consola_idtipo_consola)
+    references tipo_consola(idtipo_consola),
+
+    foreign key (metodo_pago_idmetodo_pago)
+    references metodo_pago(idmetodo_pago)
+);
+
+select * from usuario_has_reserva;
+
+create table usuario_has_reserva(
+    usuario_idusuario int,
+    reserva_idreserva int,
+
+    primary key(usuario_idusuario, reserva_idreserva),
+
+    foreign key(usuario_idusuario)
+    references usuario(idusuario),
+
+    foreign key(reserva_idreserva)
+    references reserva(idreserva)
+);
